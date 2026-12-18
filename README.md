@@ -1,61 +1,122 @@
-# Conversor de PDF e imágenes
+# ConversorPDFtoPNG
 
-Aplicación de escritorio para convertir páginas de documentos PDF en imágenes PNG o JPG, y combinar imágenes en un documento PDF de varias páginas.
+Aplicación de escritorio desarrollada en Python para convertir documentos PDF en imágenes PNG o JPG y combinar múltiples imágenes en documentos PDF de varias páginas.
 
-## Funciones
+Cuenta con una interfaz gráfica que permite realizar ambas operaciones, seleccionar archivos y carpetas de destino y visualizar el progreso de cada proceso.
 
-- Convierte todas las páginas de un PDF a PNG o JPG.
-- Combina imágenes en un solo PDF, en el orden en que se seleccionan.
-- Permite elegir la carpeta de salida para las imágenes.
-- Muestra el progreso de las conversiones.
-- Procesa los archivos localmente en el equipo.
+## 🚀 Características principales
 
-## Requisitos
+### PDF a imágenes
+- Conversión de todas las páginas de un PDF a imágenes.
+- Exportación en formatos PNG y JPG.
+- Selección de carpeta de destino.
+- Renderizado de páginas a una resolución aproximada de 200 DPI.
+- Generación de archivos independientes por página.
+- Validación de archivos y prevención de sobrescrituras accidentales.
+
+### Imágenes a PDF
+- Unión de múltiples imágenes en un solo documento PDF.
+- Organización de las imágenes según el orden de selección.
+- Compatibilidad con PNG, JPG, JPEG, BMP, GIF, TIFF y WebP.
+- Corrección de orientación mediante metadatos EXIF.
+- Gestión de transparencias durante la generación del PDF.
+
+### Interfaz y procesamiento
+- Interfaz gráfica con pestañas independientes.
+- Barra de progreso.
+- Información del proceso en ejecución.
+- Procesamiento en segundo plano.
+- Validación de archivos y manejo de errores.
+
+## 🛠️ Tecnologías utilizadas
+
+- **Python:** lenguaje principal.
+- **Tkinter / ttk:** desarrollo de interfaz gráfica.
+- **PyMuPDF:** lectura y renderizado de documentos PDF.
+- **Pillow:** procesamiento y conversión de imágenes.
+- **Threading:** ejecución de tareas en segundo plano.
+- **Queue:** comunicación entre los procesos y la interfaz.
+- **Pathlib:** gestión de rutas y archivos.
+
+## 📋 Requisitos
 
 - Python 3.10 o posterior.
-- Tkinter, incluido normalmente en las instalaciones oficiales de Python para Windows.
+- Tkinter.
+- PyMuPDF.
+- Pillow.
 
-## Instalación
+## 📦 Instalación
 
-Clona el repositorio y entra en su carpeta:
+Clona el repositorio:
 
-```powershell
+```bash
 git clone https://github.com/OsCardenas7/ConversorPDFtoPNG.git
 cd ConversorPDFtoPNG
 ```
 
-Crea y activa un entorno virtual (opcional, pero recomendado) e instala las dependencias:
+Crea un entorno virtual:
+
+```bash
+py -m venv .venv
+```
+
+Actívalo en Windows:
 
 ```powershell
-py -m venv .venv
 .\.venv\Scripts\Activate.ps1
+```
+
+Instala las dependencias:
+
+```bash
 py -m pip install -r requirements.txt
 ```
 
-En macOS o Linux, activa el entorno con:
+## ▶️ Ejecución
+
+Inicia la aplicación:
 
 ```bash
-source .venv/bin/activate
-```
-
-## Ejecución
-
-```powershell
 py convertPDFtoPNG.py
 ```
 
-También puedes usar `python convertPDFtoPNG.py` si ese es el comando de Python configurado en tu sistema.
+También puedes utilizar:
 
-## Uso
+```bash
+python convertPDFtoPNG.py
+```
 
-1. Abre la pestaña **PDF a PNG / JPG**, selecciona un PDF y el formato de salida. La carpeta de salida es opcional; si no eliges una, las imágenes se guardan junto al PDF.
-2. O bien, abre **Imágenes a PDF**, añade imágenes y selecciona dónde guardar el PDF.
+## 📖 Funcionamiento
 
-Para crear un PDF se aceptan imágenes PNG, JPG/JPEG, BMP, GIF, TIFF y WebP. Si ya existen archivos de salida con los mismos nombres al convertir un PDF, el programa pide elegir otra carpeta o quitarlos antes de continuar.
+**PDF a PNG / JPG**
 
-## Dependencias
+1. Abre la pestaña PDF a PNG / JPG.
+2. Selecciona el documento PDF.
+3. Escoge el formato de salida.
+4. Selecciona una carpeta de destino si lo deseas.
+5. Inicia la conversión y consulta el progreso.
 
-- [PyMuPDF](https://pymupdf.readthedocs.io/)
-- [Pillow](https://pillow.readthedocs.io/)
+**Imágenes a PDF**
 
-Consulta también la [documentación en inglés](README.en.md).
+1. Abre la pestaña Imágenes a PDF.
+2. Añade las imágenes que deseas combinar.
+3. Organiza su selección en el orden requerido.
+4. Selecciona la ubicación y el nombre del PDF.
+5. Inicia el proceso de generación.
+
+## 🔒 Procesamiento local
+
+Los archivos se procesan localmente en el equipo. La aplicación no necesita cargar los documentos a un servicio externo para realizar las conversiones.
+
+## 👨‍💻 Autor
+
+**Oscar Cárdenas**
+
+Ingeniero de Sistemas | Especialista en Desarrollo de Software
+
+- GitHub: https://github.com/OsCardenas7
+- LinkedIn: https://www.linkedin.com/in/oscar-cardenas-aroca-a9a82522b/
+
+---
+
+Proyecto personal desarrollado con fines prácticos y de aprendizaje en programación, procesamiento de documentos y desarrollo de aplicaciones de escritorio.
